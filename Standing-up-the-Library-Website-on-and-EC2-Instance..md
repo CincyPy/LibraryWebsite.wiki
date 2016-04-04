@@ -6,4 +6,4 @@
 5. Install the software needed for the app to run with the command `sudo apt-get install python-dev python-pip supervisor git nginx`
 6. Now we'll create a directory for our application to live in. Run `sudo mkdir /var/www/` then `sudo mkdir /var/www/html`
 7. Now navigate to the directory you just made `cd /var/www/html`
-8. Pull down the code `git clone git
+8. Pull down the code `git clone git@github.com:CincyPy/LibraryWebsite.git`
