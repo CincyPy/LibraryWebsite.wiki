@@ -7,3 +7,5 @@
 6. Now we'll create a directory for our application to live in. Run `sudo mkdir /var/www/` then `sudo mkdir /var/www/html`
 7. Now navigate to the directory you just made `cd /var/www/html`
 8. Pull down the code `git clone git@github.com:CincyPy/LibraryWebsite.git`
+9. Go into the directory that git so kindly created for us `cd LibraryWebsite`
+A. Since this is basically just a container for our application only, we're not going to bother with a virtual environment. So go ahead and run `sudo pip install -r requirements.txt'
