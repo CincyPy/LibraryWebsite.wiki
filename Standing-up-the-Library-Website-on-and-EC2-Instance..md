@@ -9,3 +9,4 @@
 8. Pull down the code `git clone git@github.com:CincyPy/LibraryWebsite.git`
 9. Go into the directory that git so kindly created for us `cd LibraryWebsite`
 A. Since this is basically just a container for our application only, we're not going to bother with a virtual environment. So go ahead and run `sudo pip install -r requirements.txt` That will pull down and install our python requirements.
+B. Now it's time to stop being nice and start getting real. Let's set up supervisor. What supervisor does is control a running application. So, we're going to have supervisor start our flask app. Using supervisor is better than just running it because supervisor will restart the application if it crashes, and also restart the application when the server boots up in case of catastrophic failure.
