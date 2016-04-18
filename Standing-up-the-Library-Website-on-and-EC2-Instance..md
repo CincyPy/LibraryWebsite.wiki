@@ -10,6 +10,9 @@
 9. Go into the directory that git so kindly created for us `cd LibraryWebsite`
 10. Since this server is basically just a container for our application only, we're not going to bother with a virtual environment. So go ahead and run `sudo pip install -r requirements.txt` That will pull down and install our python requirements.
 11. Now it's time to stop being nice and start getting real. Let's set up supervisor. What supervisor does is control a running application. So, we're going to have supervisor start our flask app. Using supervisor is better than just running it because supervisor will restart the application if it crashes, and also restart the application when the server boots up in case of catastrophic failure. We'll run `sudo apt-get install supervisor` to install supervisor.
+
+17. Since Joe is dumb, gunicorn is not included in the requirements.txt. So run `sudo pip install gunicorn` to get it installed.
+
 12. Now we'll configure supervisor. Supervisor knows what programs it manages by configuration files located in `/etc/supervisor/conf.d/`. So we'll create a file `/etc/supervisor/conf.d/gunicorn.conf`. We'll put in the following code:
     ```
     [program:gunicorn]
