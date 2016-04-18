@@ -25,4 +25,26 @@ Going through this line by we see that the first line names the program. The sec
 
 14. The we'll have supervisor read in the new config file. `sudo supervisorctl reload` then `sudo supervisorctl reread` Reload restarts supervisor, while reread tells it to look for configuration changes.
 
-15. Next we'll have to configure nginx
+15. Next we'll have to configure nginx, since nginx doesn't do everything for you. It's not your butler. So we'll create a file in /etc/nginx/sites-available/ called library. In the library file we'll place the following configuration.
+    ```
+    server {
+        client_body_buffer_size 128K;
+        server_name library.cincypy.com; 
+        root /var/www/LibraryWebsite;
+        index index.html index.htm;
+
+        access_log /var/log/nginx/LibraryWebsite.access.log;
+
+        location /static/ {
+                alias /var/www/LibraryWebsite/static/;
+        }   
+
+        location / { 
+                proxy_pass http://127.0.0.1:5000;
+                proxy_set_header X-Forwarded-Host $server_name;
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_set_header Host $http_host;
+                add_header P3P 'CP="ALL DSP COR PSAa OUR NOR ONL UNI COM NAV"';
+        }   
+}
+    ```
