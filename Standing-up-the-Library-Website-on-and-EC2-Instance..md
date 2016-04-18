@@ -52,4 +52,9 @@ Going through this line by we see that the first line names the program. The sec
 }
     ```
 Let's take a moment, and look at what this file is telling us. The "server_name" variable tells us what domain names to listen to for this site. So, if you hit this server with "library.cincypy.com" it will respond with our app. If you get here with any other name, such as the ip address, it will serve something else (probably the default website.) The root variable tell nginx where the website code lives. The first location section (/static) tells nginx to server any url that starts with /static/ to be served directly by nginx. This speeds up the serving of the apps static assets quite a bit. The next location tag (/) tells nginx to pass everything else on to our app, which is listening at 127.0.0.1:5000. The rest of the block is telling nginx to pass those headers when communicating with our application, so our application doesn't know it's behind a proxy, it will work just like it did in your development environment.
+
 16. Now, to enable the website we'll link the file in the available directory to the enabled directory. So run the following command `sudo ln /etc/nginx/sites-available/library /etc/nginx/sites-enabled/` This shows nginx that the site is enabled, and any changes you make to the available file, will also be in the enabled file.
+
+17. To get nginx to see the new changes run `sudo service nginx restart`
+
+18. Then to get he database set up, go to the library webiste directory `cd /var/www/html/LibraryWebsite` then run `python models.py`
