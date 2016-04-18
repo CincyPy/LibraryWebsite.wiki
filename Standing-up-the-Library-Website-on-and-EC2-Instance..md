@@ -11,16 +11,16 @@
 10. Since this server is basically just a container for our application only, we're not going to bother with a virtual environment. So go ahead and run `sudo pip install -r requirements.txt` That will pull down and install our python requirements.
 11. Now it's time to stop being nice and start getting real. Let's set up supervisor. What supervisor does is control a running application. So, we're going to have supervisor start our flask app. Using supervisor is better than just running it because supervisor will restart the application if it crashes, and also restart the application when the server boots up in case of catastrophic failure. We'll run `sudo apt-get install supervisor` to install supervisor.
 12. Now we'll configure supervisor. Supervisor knows what programs it manages by configuration files located in `/etc/supervisor/conf.d/`. So we'll create a file `/etc/supervisor/conf.d/gunicorn.conf`. We'll put in the following code:
-```
-[program:gunicorn]
-command=gunicorn -w 2 -b 127.0.0.1:5000 library:app
-autostart=true
-autorestart=true
-stderr_logfile=/var/www/LibraryWebsite/gunicorn.err.log
-stdout_logfile=/var/www/LibraryWebsite/gunicorn.out.log
-directory=/var/www/LibraryWebsite
-user=www-data
-```
+    ```
+    [program:gunicorn]
+    command=gunicorn -w 2 -b 127.0.0.1:5000 library:app
+    autostart=true
+    autorestart=true
+    stderr_logfile=/var/www/LibraryWebsite/gunicorn.err.log
+    stdout_logfile=/var/www/LibraryWebsite/gunicorn.out.log
+    directory=/var/www/LibraryWebsite
+    user=www-data
+    ```
 Going through this line by we see that the first line names the program. The second is the command to run. In this case we're running `gunicorn` with 2 workers (-w 2) at location 127.0.0.01:5000, loading up the application "app" in the module "library". We're using 127.0.0.1 so that the server will only respond to requests from localhost. This will make all traffic to our app go through nginx, it won't allow direct access to the application. We have set autostart to true, so that when the server boots, the app boots too. Autorestart is set so that if the app fails, it will restart. We set the error and standard log locations. The directory variable is set to the directory our apps code lives in. We're going to have gunicorn running as the same user that nginx runs as, which is www-data.
 
 14. The we'll have supervisor read in the new config file. `sudo supervisorctl reload` then `sudo supervisorctl reread` Reload restarts supervisor, while reread tells it to look for configuration changes.
