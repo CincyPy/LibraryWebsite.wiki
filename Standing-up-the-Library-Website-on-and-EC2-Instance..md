@@ -61,3 +61,5 @@ Let's take a moment, and look at what this file is telling us. The "server_name"
 18. Then to get he database set up, go to the library webiste directory `cd /var/www/html/LibraryWebsite` then run `python models.py`
 
 9001. Now our application is running on the server!
+
+20. Next, we'll set up the deployment key for pulling changes from the repo.
