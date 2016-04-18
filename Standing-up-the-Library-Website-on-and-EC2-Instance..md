@@ -21,3 +21,4 @@ stdout_logfile=/var/www/LibraryWebsite/gunicorn.out.log
 directory=/var/www/LibraryWebsite
 user=www-data
 ```
+Going through this line by we see that the first line names the program. The second is the command to run. In this case we're running `gunicorn` with 2 workers (-w 2) at location 127.0.0.01:5000, loading up the application "app" in the module "library". We're using 127.0.0.1 so that the server will only respond to requests from localhost. This will make all traffic to our app go through nginx, it won't allow direct access to the application. We have set autostart to true, so that when the server boots, the app boots too. Autorestart is set so that if the app fails, it will restart. We set the error and standard log locations. The directory variable is set to the directory our apps code lives in. We're going to have gunicorn running as the same user that nginx runs as, which is www-data.
