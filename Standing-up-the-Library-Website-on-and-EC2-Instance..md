@@ -74,13 +74,4 @@ Let's take a moment, and look at what this file is telling us. The "server_name"
     sudo supervisorctl restart gunicorn
     sudo chown www-data:www-data -R .
     ```
-23. If there are database changes, we currently need to completely rebuild it until there is some sort of database migration strategy. So if you do this you will wipe out the database. So don't do this. You're better off running your own SQL scripts to modify the database.
-   
-    ```
-    cd /var/www/html/LibraryWebsite/
-    sudo chown ubuntu:ubuntu -R .
-    git pull origin master
-    python models.py
-    sudo supervisorctl restart gunicorn
-    sudo chown www-data:www-data -R .
-    ```
+23. If there are database changes, run the first 3 steps from step 22, then run your SQL scripts to get the database to the latest version. Once your database structure is up to date, run the last 2 commands (gunicorn restart and chown.)
