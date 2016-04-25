@@ -68,9 +68,18 @@ Let's take a moment, and look at what this file is telling us. The "server_name"
 
 22. Now the ubuntu account has the power to talk to the repo and update the app. So, here's how you do it if there are no database changes.
     ```
-    cd /var/www/html/LibrarianWebsite/
-    sudo chown www-data:www-data -R .
+    cd /var/www/html/LibraryWebsite/
+    sudo chown ubuntu:ubuntu -R .
     git pull origin master
+    sudo supervisorctl restart gunicorn
+    sudo chown www-data:www-data -R .
+    ```
+23. If there are database changes, we currently need to completely rebuild it until there is some sort of migration strategy. So if you do this you will wipe out the database. So don't do this. You're better off running your own SQL scripts to modify the database.
+    ```
+    cd /var/www/html/LibraryWebsite/
+    sudo chown ubuntu:ubuntu -R .
+    git pull origin master
+    python models.py
     sudo supervisorctl restart gunicorn
     sudo chown www-data:www-data -R .
     ```
