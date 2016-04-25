@@ -63,3 +63,5 @@ Let's take a moment, and look at what this file is telling us. The "server_name"
 9001. Now our application is running on the server!
 
 20. Next, we'll set up the deployment key for pulling changes from the repo.
+
+21. I was going to write how to set up a deploy key, but Github already did. So follow the directions found [Here.](https://developer.github.com/guides/managing-deploy-keys/#deploy-keys)
