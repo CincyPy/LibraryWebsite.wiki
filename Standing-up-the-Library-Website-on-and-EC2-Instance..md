@@ -68,7 +68,7 @@ Let's take a moment, and look at what this file is telling us. The "server_name"
 
 22. Now the ubuntu account has the power to talk to the repo and update the app. So, here's how you do it if there are no database changes.
     ```
-    cd /var/www/html/LibriarianWebsite/
+    cd /var/www/html/LibrarianWebsite/
     sudo chown www-data:www-data -R .
     git pull origin master
     sudo supervisorctl restart gunicorn
