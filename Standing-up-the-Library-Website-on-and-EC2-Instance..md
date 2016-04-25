@@ -65,3 +65,12 @@ Let's take a moment, and look at what this file is telling us. The "server_name"
 20. Next, we'll set up the deployment key for pulling changes from the repo.
 
 21. I was going to write how to set up a deploy key, but Github already did. So follow the directions found [Here.](https://developer.github.com/guides/managing-deploy-keys/#deploy-keys)
+
+22. Now the ubuntu account has the power to talk to the repo and update the app. So, here's how you do it if there are no database changes.
+    ```
+    cd /var/www/html/LibriarianWebsite/
+    sudo chown www-data:www-data -R .
+    git pull origin master
+    sudo supervisorctl restart gunicorn
+    sudo chown www-data:www-data -R .
+    ```
