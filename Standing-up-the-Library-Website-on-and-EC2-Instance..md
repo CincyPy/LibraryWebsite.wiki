@@ -9,7 +9,7 @@
 8. Pull down the code `git clone git@github.com:CincyPy/LibraryWebsite.git`
 9. Go into the directory that git so kindly created for us `cd LibraryWebsite`
 10. Since this server is basically just a container for our application only, we're not going to bother with a virtual environment. So go ahead and run `sudo pip install -r requirements.txt` That will pull down and install our python requirements.
-10. Now change the permission on the directory so that the www-data account can view and change all the things in the directory. `csudo chown -R www-data:www-data ./`
+10. Now change the permission on the directory so that the www-data account can view and change all the things in the directory. `sudo chown -R www-data:www-data ./`
 11. Now it's time to stop being nice and start getting real. Let's set up supervisor. What supervisor does is control a running application. So, we're going to have supervisor start our flask app. Using supervisor is better than just running it because supervisor will restart the application if it crashes, and also restart the application when the server boots up in case of catastrophic failure. We'll run `sudo apt-get install supervisor` to install supervisor.
 
 17. Since Joe is dumb, gunicorn is not included in the requirements.txt. So run `sudo pip install gunicorn` to get it installed.
