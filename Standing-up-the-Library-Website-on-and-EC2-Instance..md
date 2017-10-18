@@ -1,6 +1,6 @@
 1. Add the LibrarianWebsite.pem file to your `~/.ssh directory`
 2. Change the permissions on the LibraryWebsite.pem file to read-only, by your account only using the command `chmod 400 ~/.ssh/LibrarianWebsite.pem`
-3. SSH into the server with the command `ssh -i ~/.ssh/LibrarianWebsite.pem ubuntu@52.200.82.110`
+3. SSH into the server with the command `ssh -i ~/.ssh/LibrarianWebsite.pem ubuntu@bookus.kentonlibrary.org`
 4. Check for updates by running `sudo apt-get update` Sudo stands for "Switch User Do" by default, it will switch your user to root so that you can run commands with full system access. Apt-get is a package manager for Ubuntu and Debian, we are telling it to update to make sure all the packages are up to date.
 5. Install updates by running `sudo apt-get upgrade`
 6. Install the software needed for the app to run with the command `sudo apt-get install python-dev python-pip supervisor git nginx`
@@ -17,11 +17,12 @@
 15. Now we'll configure supervisor. Supervisor knows what programs it manages by configuration files located in `/etc/supervisor/conf.d/`. So we'll create a file `/etc/supervisor/conf.d/gunicorn.conf`. We'll put in the following code:
     ```
     [program:gunicorn]
-    command=gunicorn -w 2 -b 127.0.0.1:5000 library:app
+    command=gunicorn -w 2 -b 0.0.0.0:5000 --access-logfile=/var/www/html/LibraryWebsite/bookus-access.log --error-logfile=/var/www/html/LibraryWebsite/bookus-error.log --log-level=info
+    library:app
     autostart=true
     autorestart=true
-    stderr_logfile=/var/www/html/LibraryWebsite/gunicorn.err.log
-    stdout_logfile=/var/www/html/LibraryWebsite/gunicorn.out.log
+    ;stderr_logfile=/var/www/html/LibraryWebsite/gunicorn.err.log
+    ;stdout_logfile=/var/www/html/LibraryWebsite/gunicorn.out.log
     directory=/var/www/html/LibraryWebsite
     user=www-data
     ```
