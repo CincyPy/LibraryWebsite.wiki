@@ -4,7 +4,7 @@
 4. Check for updates by running `sudo apt-get update` Sudo stands for "Switch User Do" by default, it will switch your user to root so that you can run commands with full system access. Apt-get is a package manager for Ubuntu and Debian, we are telling it to update to make sure all the packages are up to date.
 5. Install updates by running `sudo apt-get upgrade`
 6. Install the software needed for the app to run with the command `sudo apt-get install python-dev python-pip supervisor git nginx`
-7. Now we'll create a directory for our application to live in. Run `sudo mkdir /var/www/` then `sudo mkdir /var/www/html`
+7. Now we'll create a directory for our application to live in. Run `sudo mkdir /var/www/` then `sudo mkdir /var/www/html` (Tim did not need this step on 12/4/17
 8. Now navigate to the directory you just made `cd /var/www/html`
 9. Pull down the code `git clone git@github.com:CincyPy/LibraryWebsite.git`
 10. Go into the directory that git so kindly created for us `cd LibraryWebsite`
